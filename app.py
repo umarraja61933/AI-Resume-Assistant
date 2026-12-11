@@ -10,8 +10,8 @@ from pypdf import PdfReader
 # Page config
 # ----------------------------------------------------------------------------
 st.set_page_config(
-    page_title="AI Resume Assistant · Executive ATS Studio",
-    page_icon="✦",
+    page_title="AI Resume Assistant · Prism Studio",
+    page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -27,231 +27,304 @@ STATUS_ICON = {"met": "✅", "partial": "🟡", "missing": "❌"}
 
 
 # ----------------------------------------------------------------------------
-# Luxury UI Styling
+# Vibrant Animated Luxury Styling
 # ----------------------------------------------------------------------------
-def inject_luxury_css():
+def inject_vibrant_css():
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 
         :root {
-            --bg-canvas: #090d16;
-            --bg-surface: rgba(17, 24, 39, 0.78);
-            --bg-surface-strong: #111827;
-            --bg-card-elevated: linear-gradient(145deg, rgba(23, 33, 54, 0.92), rgba(13, 19, 33, 0.95));
-            --border-subtle: rgba(148, 163, 184, 0.14);
-            --border-gold: rgba(212, 175, 55, 0.35);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent-gold: #e5c158;
-            --accent-gold-deep: #b88b28;
-            --accent-emerald: #10b981;
-            --accent-amber: #f59e0b;
-            --accent-rose: #f43f5e;
+            --pink: #E22F80;
+            --violet: #8140DC;
+            --amber: #FF9E20;
+            --cyan: #00B8D9;
+            --emerald: #00A86B;
+            --ink: #17132A;
+            --muted: #5A5373;
+            --card-bg: rgba(255, 255, 255, 0.86);
+            --card-border: rgba(129, 64, 220, 0.16);
         }
 
         html, body, [class*="css"] {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text-primary);
+            color: var(--ink);
         }
 
-        code, pre, .mono-badge {
+        code, pre, .mono-pill {
             font-family: 'JetBrains Mono', monospace !important;
         }
 
+        /* Animated Radiant Background */
+        @keyframes bgShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatGlow {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.04); }
+        }
+
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-140%) rotate(18deg); }
+            100% { transform: translateX(260%) rotate(18deg); }
+        }
+
+        @keyframes pulseSparkle {
+            0%, 100% { box-shadow: 0 10px 28px rgba(226, 47, 128, 0.28), 0 0 0 0 rgba(255, 158, 32, 0.35); }
+            50% { box-shadow: 0 14px 36px rgba(129, 64, 220, 0.38), 0 0 0 7px rgba(255, 158, 32, 0); }
+        }
+
         .stApp {
-            background:
-                radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.11), transparent 34%),
-                radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.08), transparent 36%),
-                radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.06), transparent 42%),
-                var(--bg-canvas);
+            background: linear-gradient(
+                125deg,
+                #fff5fa 0%,
+                #f4efff 26%,
+                #fff8eb 52%,
+                #eefbff 78%,
+                #fff3f9 100%
+            );
+            background-size: 260% 260%;
+            animation: bgShift 16s ease infinite;
         }
 
-        /* Sidebar refinement */
+        /* Sidebar Vibrant Glass */
         [data-testid="stSidebar"] {
-            background: linear-gradient(180deg, rgba(13, 19, 33, 0.96) 0%, rgba(8, 12, 22, 0.98) 100%);
-            border-right: 1px solid var(--border-subtle);
+            background: linear-gradient(180deg, #ffffff 0%, #faf5ff 55%, #fff7ec 100%) !important;
+            border-right: 1px solid rgba(129, 64, 220, 0.16) !important;
         }
 
-        [data-testid="stSidebar"] .stMarkdown p {
-            color: var(--text-secondary);
+        [data-testid="stSidebar"] * {
+            color: var(--ink) !important;
         }
 
         /* Hero Banner */
-        .lux-hero {
-            background: linear-gradient(135deg, rgba(20, 29, 48, 0.92) 0%, rgba(12, 18, 32, 0.96) 65%, rgba(34, 27, 14, 0.55) 100%);
-            border: 1px solid var(--border-gold);
-            border-radius: 22px;
-            padding: 30px 34px;
-            margin-bottom: 24px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        .prism-hero {
             position: relative;
             overflow: hidden;
+            background: linear-gradient(125deg, #ffffff 0%, #fff0f7 45%, #f5eeff 78%, #fff6e6 100%);
+            border: 1.5px solid rgba(226, 47, 128, 0.22);
+            border-radius: 26px;
+            padding: 32px 36px;
+            margin-bottom: 22px;
+            box-shadow:
+                0 20px 50px rgba(129, 64, 220, 0.12),
+                0 6px 18px rgba(226, 47, 128, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            animation: floatGlow 7s ease-in-out infinite;
         }
 
-        .lux-kicker {
+        .prism-hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -40%;
+            width: 45%;
+            height: 220%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.65),
+                rgba(255, 158, 32, 0.22),
+                transparent
+            );
+            animation: shimmerSweep 5.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .prism-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             font-size: 11.5px;
-            font-weight: 700;
-            letter-spacing: 0.14em;
+            font-weight: 800;
+            letter-spacing: 0.11em;
             text-transform: uppercase;
-            color: var(--accent-gold);
-            background: rgba(229, 193, 88, 0.1);
-            border: 1px solid rgba(229, 193, 88, 0.28);
-            padding: 6px 12px;
+            padding: 6px 14px;
             border-radius: 999px;
-            margin-bottom: 14px;
+            background: linear-gradient(90deg, rgba(226, 47, 128, 0.14), rgba(129, 64, 220, 0.14), rgba(255, 158, 32, 0.16));
+            color: #9d1756;
+            border: 1px solid rgba(226, 47, 128, 0.3);
+            margin-bottom: 12px;
         }
 
-        .lux-title {
-            font-size: clamp(1.85rem, 3vw, 2.55rem);
+        .prism-title {
+            font-size: clamp(1.9rem, 3.2vw, 2.7rem);
             font-weight: 800;
             letter-spacing: -0.03em;
-            line-height: 1.15;
+            line-height: 1.12;
             margin: 0 0 10px 0;
-            background: linear-gradient(120deg, #ffffff 15%, #f3df9b 65%, #d4af37 100%);
+            background: linear-gradient(105deg, #E22F80 0%, #8140DC 52%, #FF9E20 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .lux-subtitle {
-            color: #cbd5e1;
+        .prism-subtitle {
+            color: #3f3859;
             font-size: 1.02rem;
             line-height: 1.6;
-            max-width: 780px;
+            max-width: 820px;
             margin: 0;
         }
 
-        /* Section Cards */
-        .lux-panel {
-            background: var(--bg-card-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: 18px;
-            padding: 20px 22px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+        /* Step / Section Cards */
+        .prism-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid var(--card-border);
+            border-radius: 20px;
+            padding: 18px 22px 10px 22px;
             margin-bottom: 14px;
+            box-shadow: 0 12px 32px rgba(129, 64, 220, 0.08);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
 
-        .lux-panel-header {
+        .prism-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(226, 47, 128, 0.35);
+            box-shadow: 0 18px 38px rgba(226, 47, 128, 0.13);
+        }
+
+        .prism-card-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
-        .lux-panel-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #f8fafc;
-            letter-spacing: -0.01em;
+        .prism-card-title {
             margin: 0;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--ink);
         }
 
-        .lux-step-pill {
+        .prism-pill-pink {
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--accent-gold);
-            background: rgba(229, 193, 88, 0.12);
-            border: 1px solid rgba(229, 193, 88, 0.25);
-            padding: 3px 10px;
+            color: #ffffff;
+            background: linear-gradient(90deg, #E22F80, #8140DC);
+            padding: 4px 12px;
             border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(226, 47, 128, 0.25);
+        }
+
+        .prism-pill-amber {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: linear-gradient(90deg, #8140DC, #FF9E20);
+            padding: 4px 12px;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(255, 158, 32, 0.25);
         }
 
         /* Inputs & File Uploader */
         .stTextArea textarea {
-            background-color: rgba(8, 13, 24, 0.85) !important;
-            border: 1px solid rgba(148, 163, 184, 0.2) !important;
-            border-radius: 14px !important;
-            color: #f1f5f9 !important;
-            font-size: 0.94rem !important;
+            background-color: #ffffff !important;
+            border: 1.5px solid rgba(129, 64, 220, 0.22) !important;
+            border-radius: 15px !important;
+            color: #17132A !important;
+            font-size: 0.95rem !important;
             line-height: 1.55 !important;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: all 0.2s ease !important;
         }
 
         .stTextArea textarea:focus {
-            border-color: var(--accent-gold) !important;
-            box-shadow: 0 0 0 3px rgba(229, 193, 88, 0.14) !important;
+            border-color: #E22F80 !important;
+            box-shadow: 0 0 0 4px rgba(226, 47, 128, 0.14) !important;
         }
 
         [data-testid="stFileUploaderDropzone"] {
-            background: rgba(8, 13, 24, 0.68) !important;
-            border: 1px dashed rgba(229, 193, 88, 0.35) !important;
-            border-radius: 14px !important;
-            padding: 14px !important;
+            background: linear-gradient(135deg, rgba(255, 240, 248, 0.85), rgba(245, 238, 255, 0.85)) !important;
+            border: 2px dashed rgba(226, 47, 128, 0.42) !important;
+            border-radius: 16px !important;
+            transition: all 0.2s ease !important;
         }
 
-        /* Primary CTA Button */
+        [data-testid="stFileUploaderDropzone"]:hover {
+            border-color: #8140DC !important;
+            transform: scale(1.005);
+        }
+
+        /* Vibrant Primary CTA Button */
         .stButton > button[kind="primary"] {
-            background: linear-gradient(135deg, #f0cf6b 0%, #d4af37 52%, #b2871e 100%) !important;
-            color: #090d16 !important;
+            background: linear-gradient(105deg, #E22F80 0%, #8140DC 52%, #FF9E20 100%) !important;
+            background-size: 200% 200% !important;
+            color: #ffffff !important;
             font-weight: 800 !important;
-            font-size: 1rem !important;
-            letter-spacing: 0.01em !important;
+            font-size: 1.04rem !important;
+            letter-spacing: 0.02em !important;
             border: none !important;
-            border-radius: 14px !important;
-            padding: 13px 24px !important;
-            box-shadow: 0 12px 28px rgba(212, 175, 55, 0.28) !important;
-            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
+            border-radius: 16px !important;
+            padding: 14px 26px !important;
+            animation: bgShift 6s ease infinite, pulseSparkle 3s ease-in-out infinite !important;
+            transition: transform 0.2s ease, filter 0.2s ease !important;
         }
 
         .stButton > button[kind="primary"]:hover {
-            transform: translateY(-1px) !important;
-            box-shadow: 0 16px 34px rgba(212, 175, 55, 0.38) !important;
-            filter: brightness(1.04) !important;
+            transform: translateY(-2px) scale(1.01) !important;
+            filter: brightness(1.06) !important;
         }
 
         /* Download Button */
         .stDownloadButton > button {
-            background: rgba(17, 24, 39, 0.9) !important;
-            color: #f8fafc !important;
-            border: 1px solid rgba(229, 193, 88, 0.35) !important;
-            border-radius: 12px !important;
-            font-weight: 600 !important;
-            padding: 10px 18px !important;
+            background: linear-gradient(120deg, #ffffff, #fff4fa) !important;
+            color: #8140DC !important;
+            border: 1.5px solid rgba(129, 64, 220, 0.35) !important;
+            border-radius: 14px !important;
+            font-weight: 700 !important;
+            padding: 10px 20px !important;
+            box-shadow: 0 8px 20px rgba(129, 64, 220, 0.1) !important;
             transition: all 0.2s ease !important;
         }
 
         .stDownloadButton > button:hover {
-            border-color: var(--accent-gold) !important;
-            background: rgba(229, 193, 88, 0.12) !important;
+            transform: translateY(-1px) !important;
+            border-color: #E22F80 !important;
+            color: #E22F80 !important;
         }
 
-        /* Tabs Styling */
+        /* Tabs */
         .stTabs [data-baseweb="tab-list"] {
             gap: 8px;
-            background: rgba(11, 16, 29, 0.82);
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
             padding: 8px;
-            border-radius: 16px;
-            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            border: 1.5px solid rgba(129, 64, 220, 0.16);
+            box-shadow: 0 8px 24px rgba(129, 64, 220, 0.07);
             overflow-x: auto;
         }
 
         .stTabs [data-baseweb="tab"] {
             height: 42px;
-            border-radius: 11px;
+            border-radius: 12px;
             padding: 0 16px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.88rem;
-            color: #94a3b8;
+            color: #4b4368;
             background: transparent;
-            border: 1px solid transparent;
+            transition: all 0.2s ease;
             white-space: nowrap;
         }
 
         .stTabs [data-baseweb="tab"]:hover {
-            color: #f8fafc;
-            background: rgba(255, 255, 255, 0.04);
+            color: #E22F80;
+            background: rgba(226, 47, 128, 0.08);
         }
 
         .stTabs [aria-selected="true"] {
-            background: linear-gradient(135deg, rgba(229, 193, 88, 0.2), rgba(229, 193, 88, 0.08)) !important;
-            color: #f9e49c !important;
-            border: 1px solid rgba(229, 193, 88, 0.4) !important;
+            background: linear-gradient(105deg, #E22F80, #8140DC) !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 18px rgba(226, 47, 128, 0.28) !important;
         }
 
         .stTabs [data-baseweb="tab-highlight"] {
@@ -260,110 +333,127 @@ def inject_luxury_css():
 
         /* Metric Cards */
         [data-testid="stMetric"] {
-            background: var(--bg-card-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            padding: 16px 18px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+            background: rgba(255, 255, 255, 0.88) !important;
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(129, 64, 220, 0.16) !important;
+            border-radius: 18px !important;
+            padding: 16px 18px !important;
+            box-shadow: 0 10px 26px rgba(129, 64, 220, 0.08) !important;
+            transition: transform 0.2s ease, border-color 0.2s ease !important;
+        }
+
+        [data-testid="stMetric"]:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 158, 32, 0.5) !important;
         }
 
         [data-testid="stMetricLabel"] {
-            color: #94a3b8 !important;
-            font-weight: 600 !important;
-            font-size: 0.82rem !important;
+            color: #655c82 !important;
+            font-weight: 700 !important;
+            font-size: 0.78rem !important;
             text-transform: uppercase;
             letter-spacing: 0.06em;
         }
 
         [data-testid="stMetricValue"] {
-            color: #ffffff !important;
+            background: linear-gradient(105deg, #17132A, #8140DC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             font-weight: 800 !important;
-            letter-spacing: -0.02em;
         }
 
         /* Expanders */
         [data-testid="stExpander"] {
-            background: rgba(15, 23, 42, 0.72);
-            border: 1px solid var(--border-subtle) !important;
-            border-radius: 14px !important;
+            background: rgba(255, 255, 255, 0.86) !important;
+            border: 1.5px solid rgba(129, 64, 220, 0.15) !important;
+            border-radius: 16px !important;
             margin-bottom: 10px;
-            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(129, 64, 220, 0.05);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        [data-testid="stExpander"]:hover {
+            border-color: rgba(226, 47, 128, 0.35) !important;
         }
 
         [data-testid="stExpander"] summary {
-            font-weight: 600;
-            color: #f1f5f9;
+            font-weight: 700;
+            color: #17132A;
         }
 
-        /* Keyword chips */
-        .kw-cloud {
+        /* Verdict & Subcards */
+        .verdict-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 243, 249, 0.92));
+            border: 1.5px solid rgba(226, 47, 128, 0.25);
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: 0 12px 28px rgba(226, 47, 128, 0.09);
+        }
+
+        .verdict-badge {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            background: linear-gradient(90deg, #E22F80, #FF9E20);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .soft-box {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(129, 64, 220, 0.16);
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 10px 24px rgba(129, 64, 220, 0.06);
+        }
+
+        .soft-box h4 {
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            color: #17132A;
+        }
+
+        .kw-wrap {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             margin-top: 8px;
         }
 
-        .kw-pill-ok {
-            background: rgba(16, 185, 129, 0.12);
-            color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.28);
+        .kw-chip {
+            background: linear-gradient(120deg, rgba(226, 47, 128, 0.12), rgba(129, 64, 220, 0.14));
+            color: #5b21b6;
+            border: 1px solid rgba(129, 64, 220, 0.28);
             padding: 5px 11px;
             border-radius: 999px;
             font-size: 0.82rem;
             font-weight: 600;
             font-family: 'JetBrains Mono', monospace;
+            transition: transform 0.15s ease;
         }
 
-        /* Verdict & Summary Box */
-        .verdict-card {
-            background: linear-gradient(145deg, rgba(22, 31, 51, 0.9), rgba(13, 19, 33, 0.95));
-            border: 1px solid rgba(229, 193, 88, 0.25);
-            border-radius: 16px;
-            padding: 18px 20px;
-            height: 100%;
+        .kw-chip:hover {
+            transform: translateY(-1px);
         }
 
-        .verdict-tag {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #f3df9b;
-            background: rgba(229, 193, 88, 0.14);
-            border: 1px solid rgba(229, 193, 88, 0.3);
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-        }
-
-        .lux-subcard {
-            background: rgba(15, 23, 42, 0.74);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            padding: 18px 20px;
-            margin-bottom: 12px;
-        }
-
-        .lux-subcard h4 {
-            margin: 0 0 10px 0;
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: #f8fafc;
-        }
-
-        .rewrite-before {
-            background: rgba(244, 63, 94, 0.08);
-            border-left: 3px solid #fb7185;
+        .before-box {
+            background: rgba(226, 47, 128, 0.08);
+            border-left: 4px solid #E22F80;
             padding: 12px 14px;
-            border-radius: 0 10px 10px 0;
+            border-radius: 0 12px 12px 0;
             margin-bottom: 10px;
-            color: #e2e8f0;
+            color: #17132A;
         }
 
-        .rewrite-why {
-            font-size: 0.86rem;
-            color: #94a3b8;
+        .why-note {
+            font-size: 0.88rem;
+            color: #5A5373;
             margin-top: 6px;
         }
         </style>
@@ -558,18 +648,18 @@ def analyze_resume(api_key: str, model: str, resume: str, jd: str) -> dict:
 # ----------------------------------------------------------------------------
 # Initialize CSS
 # ----------------------------------------------------------------------------
-inject_luxury_css()
+inject_vibrant_css()
 
 # ----------------------------------------------------------------------------
 # Sidebar
 # ----------------------------------------------------------------------------
-st.sidebar.markdown("### ✦ ATS Studio Controls")
+st.sidebar.markdown("### ✨ Prism Studio Controls")
 api_key = get_api_key()
 available_models = fetch_models(api_key) if api_key else FALLBACK_MODELS
 model_id = st.sidebar.selectbox("Inference Model", available_models)
 st.sidebar.markdown("---")
 st.sidebar.caption(
-    "🔒 Privacy assured: Your resume is transmitted securely to Groq's API for real-time analysis and is never stored by this app."
+    "🔒 Your resume is sent to Groq's API for analysis and is not stored by this app."
 )
 
 # ----------------------------------------------------------------------------
@@ -577,13 +667,13 @@ st.sidebar.caption(
 # ----------------------------------------------------------------------------
 st.markdown(
     """
-    <div class="lux-hero">
-        <div class="lux-kicker">✦ Precision Career Intelligence</div>
-        <h1 class="lux-title">AI Resume Assistant</h1>
-        <p class="lux-subtitle">
-            Benchmark your resume against any job description with an <strong>ATS match score</strong>,
-            line-by-line <strong>requirement &amp; keyword diagnostics</strong>, executive <strong>bullet rewrites</strong>,
-            and a structured <strong>roadmap to raise your score</strong>.
+    <div class="prism-hero">
+        <div class="prism-badge">✨ Vibrant ATS &amp; Career Intelligence</div>
+        <h1 class="prism-title">AI Resume Assistant</h1>
+        <p class="prism-subtitle">
+            Get your <strong>ATS score</strong>, see exactly <strong>which requirements and skills you are
+            missing</strong>, get <strong>impactful bullet rewrites</strong>, and follow a
+            <strong>step-by-step plan</strong> to raise your score.
         </p>
     </div>
     """,
@@ -594,38 +684,32 @@ col_left, col_right = st.columns(2, gap="large")
 with col_left:
     st.markdown(
         """
-        <div class="lux-panel">
-            <div class="lux-panel-header">
-                <h3 class="lux-panel-title">Your Resume</h3>
-                <span class="lux-step-pill">Step 01 · Profile</span>
+        <div class="prism-card">
+            <div class="prism-card-top">
+                <h3 class="prism-card-title">1. Your Resume</h3>
+                <span class="prism-pill-pink">Upload or Paste</span>
             </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
     uploaded = st.file_uploader("Upload PDF, DOCX or TXT", type=["pdf", "docx", "txt"])
-    pasted = st.text_area(
-        "...or paste your resume text",
-        height=200,
-        placeholder="Paste your experience, skills, projects, and education here...",
-    )
+    pasted = st.text_area("...or paste your resume text", height=200)
 
 with col_right:
     st.markdown(
         """
-        <div class="lux-panel">
-            <div class="lux-panel-header">
-                <h3 class="lux-panel-title">Target Job Description</h3>
-                <span class="lux-step-pill">Step 02 · Role Brief</span>
+        <div class="prism-card">
+            <div class="prism-card-top">
+                <h3 class="prism-card-title">2. Job Description</h3>
+                <span class="prism-pill-amber">Target Role</span>
             </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
     job_description = st.text_area(
-        "Paste the full job description",
-        height=320,
-        placeholder="Paste responsibilities, required skills, qualifications, and preferred stack...",
+        "Paste the full job description", height=320, placeholder="Paste here..."
     )
 
 resume_text = ""
@@ -639,7 +723,7 @@ if not resume_text.strip():
 
 st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
 
-if st.button("✦ Analyze Resume & Generate Report", type="primary", use_container_width=True):
+if st.button("🚀 Analyze Resume", type="primary", use_container_width=True):
     if not api_key:
         st.error("Please add your Groq API key in the sidebar.")
     elif not resume_text.strip():
@@ -647,7 +731,7 @@ if st.button("✦ Analyze Resume & Generate Report", type="primary", use_contain
     elif not job_description.strip():
         st.error("Please paste the job description.")
     else:
-        with st.spinner("Running deep ATS & recruiter evaluation... this can take 20-40 seconds"):
+        with st.spinner("Analyzing your resume in depth... this can take 20-40 seconds"):
             try:
                 st.session_state["result"] = analyze_resume(
                     api_key, model_id, resume_text, job_description
@@ -690,9 +774,9 @@ if result:
         with c3:
             st.markdown(
                 f"""
-                <div class="verdict-card">
-                    <span class="verdict-tag">Verdict · {result.get('verdict', 'Evaluation')}</span>
-                    <div style="color: #e2e8f0; line-height: 1.6; font-size: 0.96rem;">
+                <div class="verdict-box">
+                    <span class="verdict-badge">Verdict: {result.get('verdict', '')}</span>
+                    <div style="color: #262040; line-height: 1.58; font-size: 0.96rem;">
                         {result.get('summary', '')}
                     </div>
                 </div>
@@ -703,7 +787,7 @@ if result:
         st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
         st.progress(min(max(score, 0), 100) / 100)
 
-        st.markdown("#### Score Breakdown")
+        st.markdown("#### Score breakdown")
         breakdown = result.get("score_breakdown", {}) or {}
         cols = st.columns(max(len(breakdown), 1), gap="medium")
         for col, (key, val) in zip(cols, breakdown.items()):
@@ -715,14 +799,14 @@ if result:
         st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
         left, right = st.columns(2, gap="large")
         with left:
-            st.markdown('<div class="lux-subcard"><h4>💪 Key Strengths</h4>', unsafe_allow_html=True)
+            st.markdown('<div class="soft-box"><h4>💪 Strengths</h4>', unsafe_allow_html=True)
             for s in as_list(result.get("strengths")):
                 st.markdown(f"- {s}")
             st.markdown("</div>", unsafe_allow_html=True)
 
         with right:
             st.markdown(
-                '<div class="lux-subcard"><h4>⚠️ Formatting &amp; ATS Readability</h4>',
+                '<div class="soft-box"><h4>⚠️ Formatting / ATS-readability issues</h4>',
                 unsafe_allow_html=True,
             )
             issues = as_list(result.get("formatting_issues"))
@@ -735,7 +819,7 @@ if result:
 
         sections = result.get("section_feedback", {}) or {}
         if sections:
-            st.markdown("#### 📑 Section-by-Section Feedback")
+            st.markdown("#### 📑 Section-by-section feedback")
             for key, text in sections.items():
                 if text:
                     with st.expander(key.replace("_", " ").title()):
@@ -758,17 +842,17 @@ if result:
     with tabs[2]:
         k1, k2 = st.columns([1, 2], gap="large")
         with k1:
-            st.markdown('<div class="lux-subcard"><h4>✅ Matched Keywords</h4>', unsafe_allow_html=True)
+            st.markdown('<div class="soft-box"><h4>✅ Already in your resume</h4>', unsafe_allow_html=True)
             matched = as_list(result.get("matched_keywords"))
             if matched:
-                pills_html = "".join(f'<span class="kw-pill-ok">{k}</span>' for k in matched)
-                st.markdown(f'<div class="kw-cloud">{pills_html}</div>', unsafe_allow_html=True)
+                chips = "".join(f'<span class="kw-chip">{k}</span>' for k in matched)
+                st.markdown(f'<div class="kw-wrap">{chips}</div>', unsafe_allow_html=True)
             else:
                 st.write("None found.")
             st.markdown("</div>", unsafe_allow_html=True)
 
         with k2:
-            st.markdown("#### ❌ Missing Keywords to Target")
+            st.markdown("#### ❌ Missing keywords: add these")
             missing = sort_by_priority(as_list(result.get("missing_keywords")))
             if not missing:
                 st.write("Nothing missing 🎉")
@@ -817,13 +901,13 @@ if result:
     with tabs[5]:
         for item in as_list(result.get("rewrite_suggestions")):
             st.markdown(
-                f'<div class="rewrite-before"><strong>Before:</strong> {g(item, "original")}</div>',
+                f'<div class="before-box"><strong>Before:</strong> {g(item, "original")}</div>',
                 unsafe_allow_html=True,
             )
             st.success(f"**After:** {g(item, 'improved')}")
             if g(item, "why"):
                 st.markdown(
-                    f'<div class="rewrite-why"><strong>Why it works:</strong> {g(item, "why")}</div>',
+                    f'<div class="why-note"><strong>Why:</strong> {g(item, "why")}</div>',
                     unsafe_allow_html=True,
                 )
             st.markdown("---")
@@ -840,7 +924,7 @@ if result:
             (p3, "🎯 Long term", "long_term"),
         ]:
             with col:
-                st.markdown('<div class="lux-subcard">', unsafe_allow_html=True)
+                st.markdown('<div class="soft-box">', unsafe_allow_html=True)
                 st.markdown(f"#### {title}")
                 for step in as_list(plan.get(key)):
                     st.checkbox(str(step), key=f"{key}-{step}")
