@@ -15,10 +15,25 @@ st.set_page_config(
     layout="wide",
 )
 
-MODELS = {
-    "Llama 3.3 70B (best quality)": "llama-3.3-70b-versatile",
-    "Llama 3.1 8B (fastest)": "llama-3.1-8b-instant",
-}
+# Fallback list, used only if the live model list can't be fetched.
+FALLBACK_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+
+# Model IDs containing these words are not chat/text models.
+SKIP_WORDS = ("whisper", "guard", "tts", "orpheus", "playai", "compound", "embed")
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_models(api_key: str) -> list:
+    """Ask Groq which models are currently available for this API key."""
+    try:
+        client = Groq(api_key=api_key)
+        ids = [m.id for m in client.models.list().data]
+        ids = [i for i in ids if not any(w in i.lower() for w in SKIP_WORDS)]
+        # put the preferred models first
+        ids.sort(key=lambda i: (i not in FALLBACK_MODELS, i))
+        return ids or FALLBACK_MODELS
+    except Exception:
+        return FALLBACK_MODELS
 
 MAX_CHARS = 12000  # keep prompts within a safe size
 
@@ -95,16 +110,26 @@ def analyze_resume(api_key: str, model: str, resume: str, jd: str) -> dict:
         f"JOB DESCRIPTION:\n{jd[:MAX_CHARS]}\n\n"
         f"RESUME:\n{resume[:MAX_CHARS]}"
     )
-    response = client.chat.completions.create(
-        model=model,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt},
-        ],
-        temperature=0.2,
-        response_format={"type": "json_object"},
-    )
-    return json.loads(response.choices[0].message.content)
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user_prompt},
+    ]
+    try:
+        response = client.chat.completions.create(
+            model=model,
+            messages=messages,
+            temperature=0.2,
+            response_format={"type": "json_object"},
+        )
+    except Exception:
+        # some models don't support JSON mode, retry without it
+        response = client.chat.completions.create(
+            model=model, messages=messages, temperature=0.2
+        )
+    content = response.choices[0].message.content or ""
+    # keep only the JSON object in case the model added extra text
+    start, end = content.find("{"), content.rfind("}")
+    return json.loads(content[start : end + 1])
 
 
 def score_color(score: int) -> str:
@@ -120,8 +145,8 @@ def score_color(score: int) -> str:
 # ----------------------------------------------------------------------------
 st.sidebar.title("⚙️ Settings")
 api_key = get_api_key()
-model_label = st.sidebar.selectbox("Model", list(MODELS.keys()))
-model_id = MODELS[model_label]
+available_models = fetch_models(api_key) if api_key else FALLBACK_MODELS
+model_id = st.sidebar.selectbox("Model", available_models)
 st.sidebar.markdown("---")
 st.sidebar.caption(
     "Your resume is sent to Groq's API for analysis and is not stored by this app."
